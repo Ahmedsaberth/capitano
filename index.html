@@ -1392,10 +1392,10 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
 .u-kwd-field{position:relative;}
 .u-kwd-field input{padding-left:58px !important;}
 .u-kwd-tag{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;
-  font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;color:#00C2FF;
-  padding:2px 7px;border:1px solid rgba(0,194,255,0.35);border-radius:6px;background:rgba(0,194,255,0.08);}
-.u-kwd-mini{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.5px;color:#00C2FF;
-  padding:1px 4px;border:1px solid rgba(0,194,255,0.35);border-radius:4px;background:rgba(0,194,255,0.08);vertical-align:middle;}
+  font-family:'Share Tech Mono',monospace;font-size:8.8px;letter-spacing:1px;color:#00C2FF;opacity:.8;
+  padding:0;border:none;background:none;}
+.u-kwd-mini{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:7.2px;letter-spacing:.5px;color:#00C2FF;opacity:.8;
+  padding:0;border:none;background:none;vertical-align:middle;}
 /* ── خط عادي موحّد لكل النظام ── */
 *,*::before,*::after,input,button,textarea,select{font-family:'Segoe UI',Tahoma,system-ui,-apple-system,Roboto,Arial,sans-serif !important;letter-spacing:normal !important;}
 </style>
@@ -1422,17 +1422,17 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
                 <span id="egpMiniEGP" style="display:none;"></span>
             </a>
         </div>
-        <div class="input-group"><label>سعر الدولار</label><input type="number" id="usdPrice" step="any" oninput="saveInputs();checkLoss();updateUsdtConvert();"></div>
+        <div class="input-group"><label>سعر الدولار</label><div class="u-kwd-field"><input type="number" id="usdPrice" step="any" oninput="saveInputs();checkLoss();updateUsdtConvert();positionAlfTag();"><span class="u-kwd-tag num-tag" data-for="usdPrice">EGP/USD</span></div></div>
         <div class="usdt-convert-row">
             <span class="usdt-convert-label">USDT</span>
             <span id="usdtConvertVal" class="usdt-convert-val" onclick="copyUsdtConvert()" title="اضغط للنسخ">—</span>
             <span id="usdtCopyToast" class="usdt-copy-toast">✅ تم نسخ القيمة</span>
         </div>
-        <div class="input-group"><label>سعر شراء الدينار (مقابل الدولار)</label><input type="number" id="dinarPrice" step="any" oninput="saveInputs();checkLoss();"></div>
-        <div class="input-group"><label>سعر البيع النهائي (KWD)</label><input type="number" id="sellKwd" step="any" oninput="saveInputs();checkLoss();"></div>
+        <div class="input-group"><label>سعر شراء الدينار (مقابل الدولار)</label><div class="u-kwd-field"><input type="number" id="dinarPrice" step="any" oninput="saveInputs();checkLoss();positionAlfTag();"><span class="u-kwd-tag num-tag" data-for="dinarPrice">KWD</span></div></div>
+        <div class="input-group"><label>سعر البيع النهائي (KWD)</label><div class="u-kwd-field"><input type="number" id="sellKwd" step="any" oninput="saveInputs();checkLoss();positionAlfTag();"><span class="u-kwd-tag num-tag" data-for="sellKwd">KWD</span></div></div>
         <div class="input-group">
             <label>المبلغ (الكمية)</label>
-            <input type="number" id="totalAmount" oninput="saveInputs();syncPreset();updateUsdtConvert()">
+            <div class="u-kwd-field"><input type="number" id="totalAmount" oninput="saveInputs();syncPreset();updateUsdtConvert();positionAlfTag()"><span class="u-kwd-tag num-tag" data-for="totalAmount">الف</span></div>
             <div class="presets-wrap">
                 <button type="button" class="preset-btn" onclick="setPreset(50)">50</button>
                 <button type="button" class="preset-btn" onclick="setPreset(100)">100</button>
@@ -1454,11 +1454,6 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
         </div>
         <div id="quickResult" class="results-box" style="display:none;">
             <div>السعر الأساسي: <span id="basePriceLabel" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span></div>
-            <div id="targetPrices" style="margin-top:8px;padding:8px 10px;border:1px dashed rgba(0,194,255,0.25);background:rgba(0,194,255,0.03);border-radius:8px;font-size:14px;line-height:1.9;">
-                <div>سعر بمكسب 60 فلس: <span id="target60Label" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span> <span id="target60Net" style="color:#00FFB2;font-size:12px;"></span></div>
-                <div>سعر بمكسب 70 فلس: <span id="target70Label" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span> <span id="target70Net" style="color:#00FFB2;font-size:12px;"></span></div>
-                <div>سعر بمكسب 100 فلس: <span id="target100Label" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span> <span id="target100Net" style="color:#00FFB2;font-size:12px;"></span></div>
-            </div>
             <div style="margin-top:10px;">صافي ربح الوحدة: <span id="netProfitLabel" class="profit-pos"></span></div>
             <div style="margin-top:10px;border-top:1px dashed rgba(0,194,255,0.15);padding-top:10px;">
                 صافي الربح الكلي بالدينار:
@@ -1539,7 +1534,7 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
         </div>
         <div class="input-group">
             <label>قيمة الرابط أو الومض</label>
-            <div class="u-kwd-field"><input type="number" id="uLinkValue" step="any" oninput="uSaveInputs();uSyncPreset();uCheckLoss();"><span class="u-kwd-tag">KWD</span></div>
+            <div class="u-kwd-field"><input type="number" id="uLinkValue" step="any" oninput="uSaveInputs();uSyncPreset();uCheckLoss();positionAlfTag();"><span class="u-kwd-tag num-tag" data-for="uLinkValue">KWD</span></div>
             <div class="presets-wrap u-presets-wrap">
                 <button type="button" class="preset-btn u-preset-btn" onclick="uSetPreset(300)">300</button>
                 <button type="button" class="preset-btn u-preset-btn" onclick="uSetPreset(400)">400</button>
@@ -1555,8 +1550,8 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
                 <button type="button" class="preset-btn u-preset-btn" onclick="uSetPreset(3000)">3000</button>
             </div>
         </div>
-        <div class="input-group"><label>سعر شراء الدينار مقابل الدولار</label><div class="u-kwd-field"><input type="number" id="uBuyRate" step="any" oninput="uSaveInputs();uCheckLoss();"><span class="u-kwd-tag">KWD</span></div></div>
-        <div class="input-group"><label>سعر بيع الدينار مقابل الدولار</label><div class="u-kwd-field"><input type="number" id="uSellRate" step="any" oninput="uSaveInputs();uCheckLoss();"><span class="u-kwd-tag">KWD</span></div></div>
+        <div class="input-group"><label>سعر شراء الدينار مقابل الدولار</label><div class="u-kwd-field"><input type="number" id="uBuyRate" step="any" oninput="uSaveInputs();uCheckLoss();positionAlfTag();"><span class="u-kwd-tag num-tag" data-for="uBuyRate">KWD</span></div></div>
+        <div class="input-group"><label>سعر بيع الدينار مقابل الدولار</label><div class="u-kwd-field"><input type="number" id="uSellRate" step="any" oninput="uSaveInputs();uCheckLoss();positionAlfTag();"><span class="u-kwd-tag num-tag" data-for="uSellRate">KWD</span></div></div>
         <div id="uLossWarning" class="loss-warning">⚠️ تحذير: سعر البيع أقل من سعر الشراء — هذه صفقة بخسارة!</div>
         <div class="btn-container">
             <button class="btn-save" id="uSaveBtn" onclick="uSaveToHistory()">حفظ في السجل 💾</button>
@@ -1810,15 +1805,6 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
             </label>
         </div>
 
-        <!-- تصدير نسخة PDF للنظام كله -->
-        <div class="auto-profit-setting-bar active-mode" id="settingPdfExportBar" style="margin-top:0;margin-bottom:20px;">
-            <div class="auto-profit-info">
-                <div class="auto-profit-title">📄 إصدار نسخة PDF للسيستم كله</div>
-                <div class="auto-profit-sub" style="color:rgba(245,247,255,0.6);">تقرير منظم يشمل الملخص، رأس المال، سجل التحويل، وسجل شراء الـUSDT</div>
-            </div>
-            <button type="button" onclick="exportFullSystemPDF()" style="flex:unset;padding:8px 16px;font-size:12.5px;border-radius:10px;white-space:nowrap;">📄 تصدير PDF</button>
-        </div>
-
         <!-- إعداد تعديل رابط الضغط على زر السعر (الملا للصرافة) -->
         <div style="border:1px solid rgba(0,194,255,0.22);border-radius:12px;padding:16px;background:rgba(0,194,255,0.03);">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -1886,6 +1872,15 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
         <div class="modal-actions">
             <button type="button" class="btn-confirm-edit" onclick="saveCloudSettings()">حفظ جميع الإعدادات ✅</button>
         </div>
+    </div>
+
+    <!-- تصدير نسخة PDF للنظام كله -->
+    <div class="auto-profit-setting-bar active-mode" id="settingPdfExportBar" style="margin-top:0;margin-bottom:20px;padding:14px 16px;">
+        <div class="auto-profit-info">
+            <div class="auto-profit-title">📄 إصدار نسخة PDF للسيستم كله</div>
+            <div class="auto-profit-sub" style="color:rgba(245,247,255,0.6);">تقرير منظم يشمل الملخص، رأس المال، سجل التحويل، وسجل شراء الـUSDT</div>
+        </div>
+        <button type="button" onclick="exportFullSystemPDF()" style="flex:unset;padding:8px 16px;font-size:12.5px;border-radius:10px;white-space:nowrap;">📄 تصدير PDF</button>
     </div>
 
     <!-- 4. إدارة ملفات الذاكرة المحلية والنسخ المدمجة -->
@@ -2183,6 +2178,21 @@ async function exportFullSystemPDF(){
     },500);
 }
 
+/* ── وضع كلمة "ألف" مباشرة بجوار الرقم داخل خانة المبلغ ── */
+function positionAlfTag(){
+    // يضع كل وسم (ألف / KWD / EGP/USD) مباشرة بجوار الرقم المكتوب داخل خانته
+    const c=positionAlfTag._c||(positionAlfTag._c=document.createElement('canvas').getContext('2d'));
+    document.querySelectorAll('.num-tag[data-for]').forEach(tag=>{
+        const inp=document.getElementById(tag.dataset.for);
+        if(!inp)return;
+        const cs=getComputedStyle(inp);
+        c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+        const w=inp.value?c.measureText(inp.value).width:0;
+        tag.style.left='auto';
+        tag.style.right=(parseFloat(cs.paddingRight)+parseFloat(cs.borderRightWidth)+w+8)+'px';
+    });
+}
+window.addEventListener('resize',positionAlfTag);
 /* ── عرض الأسعار بـ 3 أرقام عشرية دائماً (مثال: 0.31 → 0.310) ── */
 function fmtPrice3(v){const x=parseFloat(v);return isFinite(x)?x.toFixed(3):String(v==null?'':v);}
 /* ── 12-hour time display (التخزين يبقى 24 ساعة، العرض فقط بنظام 12 ساعة) ── */
@@ -2382,12 +2392,15 @@ function saveInputs(){
     markLocalModified(false);
 }
 function loadInputs(){
-    document.getElementById('usdPrice').value   =lsGet('usd')||'';
-    document.getElementById('dinarPrice').value =lsGet('dinar')||'';
-    document.getElementById('sellKwd').value    =lsGet('sellKwd')||'';
-    document.getElementById('totalAmount').value=lsGet('amount')||'';
+    // القيم الافتراضية عند فتح السيستم لأول مرة (قبل أن يحفظ المستخدم أي قيمة)
+    const dv=(k,def)=>{const v=lsGet(k);return v===null||v===undefined?def:v;};
+    document.getElementById('usdPrice').value   =dv('usd','55.80');
+    document.getElementById('dinarPrice').value =dv('dinar','0.313');
+    document.getElementById('sellKwd').value    =dv('sellKwd','5.700');
+    document.getElementById('totalAmount').value=dv('amount','100');
     syncPreset();
     updateUsdtConvert();
+    positionAlfTag();
 }
 
 /* ── USDT conversion (additive feature) ── */
@@ -2440,6 +2453,7 @@ function setPreset(val){
     saveInputs();
     syncPreset();
     updateUsdtConvert();
+    positionAlfTag();
 }
 function syncPreset(){
     const cur=parseFloat(document.getElementById('totalAmount').value);
@@ -2465,17 +2479,6 @@ function calculateProfit(){
     const base=(1000/usd)*dinar,net=sell-base;
     const netTotal=parseFloat((net*amount).toFixed(4));
     document.getElementById('basePriceLabel').innerText=base.toFixed(6);
-    // أسعار مقترحة: السعر الأساسي + 60 / 70 / 100 فلس
-    [60,70,100].forEach(fils=>{
-        const lbl=document.getElementById('target'+fils+'Label');
-        if(lbl)lbl.innerText=(base+fils/1000).toFixed(6);
-        // صافي الربح الكلي لهذا السعر = (السعر المقترح − السعر الأساسي) × المبلغ
-        const netLbl=document.getElementById('target'+fils+'Net');
-        if(netLbl){
-            const t=parseFloat(((fils/1000)*amount).toFixed(4));
-            netLbl.innerText=amount>0?'(الربح: +'+t.toLocaleString('en-US',{maximumFractionDigits:4})+' KWD)':'(أدخل المبلغ)';
-        }
-    });
     document.getElementById('netProfitLabel').innerText=net.toFixed(6);
     const el=document.getElementById('netTotalLabel');
     if(el){el.innerText=(netTotal>=0?'+':'')+netTotal.toLocaleString('en-US',{maximumFractionDigits:4})+' KWD';el.style.color=netTotal>=0?'#00FFB2':'#FF3A6E';el.style.textShadow=netTotal>=0?'0 0 8px rgba(0,255,178,0.5)':'0 0 8px rgba(255,58,110,0.5)';}
@@ -2751,15 +2754,18 @@ function uSaveInputs(){
     markLocalModified(false);
 }
 function uLoadInputs(){
-    document.getElementById('uLinkValue').value=lsGet('uLinkValue')||'';
-    document.getElementById('uBuyRate').value=lsGet('uBuyRate')||'';
-    document.getElementById('uSellRate').value=lsGet('uSellRate')||'';
+    // القيم الافتراضية عند فتح السيستم لأول مرة
+    const dv=(k,def)=>{const v=lsGet(k);return v===null||v===undefined?def:v;};
+    document.getElementById('uLinkValue').value=dv('uLinkValue','1000');
+    document.getElementById('uBuyRate').value=dv('uBuyRate','0.313');
+    document.getElementById('uSellRate').value=dv('uSellRate','0.314');
     uSyncPreset();
     uCheckLoss();
+    positionAlfTag();
 }
 function uSetPreset(val){
     document.getElementById('uLinkValue').value=val;
-    uSaveInputs();uSyncPreset();uCheckLoss();
+    uSaveInputs();uSyncPreset();uCheckLoss();positionAlfTag();
 }
 function uSyncPreset(){
     const cur=parseFloat(document.getElementById('uLinkValue').value);
