@@ -1558,8 +1558,8 @@ tr.expense-row:hover{background:rgba(255,58,110,0.08) !important;}
         </div>
         <div id="uQuickResult" class="results-box" style="display:none;">
             <div>السعر الأساسي: <span id="uBasePriceLabel" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span></div>
-            <div style="margin-top:6px;">قيمة الدولار المشترى: <span id="uUsdAmountLabel" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span></div>
-                        <div style="margin-top:10px;">صافي ربح الوحدة: <span id="uNetProfitLabel" class="profit-pos"></span></div>
+            <div style="margin-top:6px;">قيمة المكسب بالدولار: <span id="uUsdAmountLabel" style="color:#00C2FF;text-shadow:0 0 6px rgba(0,194,255,0.4);"></span></div>
+                        <div style="margin-top:10px;">صافي ربح الوحدة: <span id="uNetProfitLabel" class="profit-pos"></span> <span id="uNetFilsLabel" style="color:#00FFB2;font-size:13px;opacity:.85;"></span></div>
             <div style="margin-top:10px;border-top:1px dashed rgba(0,194,255,0.15);padding-top:10px;">
                 صافي الربح الكلي بالدينار:
                 <span id="uNetTotalLabel" style="font-weight:bold;font-size:17px;"></span>
@@ -2787,8 +2787,15 @@ function uCalculateProfit(){
     const usdAmount=amount/buy;
     const netTotal=parseFloat((net*usdAmount).toFixed(4));
     document.getElementById('uBasePriceLabel').innerText=base.toFixed(6);
-    document.getElementById('uUsdAmountLabel').innerText=amount>0?usdAmount.toLocaleString('en-US',{maximumFractionDigits:2})+' $':'(أدخل قيمة الرابط)';
+    // قيمة المكسب بالدولار بعد البيع والشراء = صافي الربح بالدينار ÷ سعر الشراء (نفس ما يُضاف لرأس المال)
+    const profitUsd=netTotal/buy;
+    const usdLbl=document.getElementById('uUsdAmountLabel');
+    usdLbl.innerText=amount>0?(profitUsd>=0?'+':'')+profitUsd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':'(أدخل قيمة الرابط)';
+    usdLbl.style.color=profitUsd>=0?'#00FFB2':'#FF3A6E';
     document.getElementById('uNetProfitLabel').innerText=net.toFixed(6);
+    // المكسب بالفلس لكل دولار (0.001 = 1 فلس، 0.0015 = 1.5 فلس ...)
+    const fils=parseFloat((net*1000).toFixed(2));
+    document.getElementById('uNetFilsLabel').innerText='('+fils.toLocaleString('en-US',{maximumFractionDigits:2})+' فلس)';
     const el=document.getElementById('uNetTotalLabel');
     if(el){el.innerText=(netTotal>=0?'+':'')+netTotal.toLocaleString('en-US',{maximumFractionDigits:4})+' KWD';el.style.color=netTotal>=0?'#00FFB2':'#FF3A6E';el.style.textShadow=netTotal>=0?'0 0 8px rgba(0,255,178,0.5)':'0 0 8px rgba(255,58,110,0.5)';}
     document.getElementById('uQuickResult').style.display="block";
